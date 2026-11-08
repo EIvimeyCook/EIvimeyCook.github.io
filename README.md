@@ -16,7 +16,7 @@ academic site.
 EIvimeyCook.github.io/
 ├── index.html    # the whole site: markup, styles and scripts
 ├── ed-1600.jpg   # photograph used in the header
-├── ed-800.jpg    # smaller variant, served to narrow viewports
+├── ed-800.jpg    # smaller variant, picked by the browser via srcset
 ├── CITATION.cff  # citation metadata for GitHub's "Cite this repository"
 ├── LICENSE.md    # MIT licence
 └── README.md
@@ -36,15 +36,33 @@ EIvimeyCook.github.io/
 | 08 | Tools & apps | `#tools` | Shiny and web apps |
 | 09 | Contact | `#contact` | Email, profile links |
 
+## The record
+
+Publications are not stored by hand. Each time the page loads, the browser fetches
+the works in my public [ORCID record](https://orcid.org/0000-0003-4910-0443), so a
+new ORCID entry appears with no rebuild. If ORCID cannot be reached within 9
+seconds, the page shows `FALLBACK`, a saved copy inside `index.html`, with a note
+saying so. That copy has to be refreshed by hand.
+
+Themes come from keywords in the title and journal (`RULES`). `OVERRIDES` sets them
+by hand for a work the keywords cannot reach.
+
 ## The two maps
 
-After the record loads, one request goes to
+After the record loads, one batched request goes to
 [Crossref](https://api.crossref.org/), filtered to the DOIs the record already
-holds, and returns the author list for each work.
+holds, and returns the author lists Crossref has. A work Crossref holds no author
+list for (such as a DataCite DOI) still gets a node, drawn alone. A further
+single-work request is made for each preprint that has no source name in ORCID and
+a DOI prefix the page does not recognise, to fetch the server's name. If Crossref
+cannot be reached, both maps are replaced by a message and the works stay listed in
+Publications.
 
 - **Map of papers** puts one node per work and joins two works that share at least one co-author besides me.
-  Node size is the number of authors, colour is the primary theme, and works of the
-  same theme attract one another so the map groups by subject. **Preprints are their
+  Node size is the number of authors. Colour shows the work's themes: a work with
+  more than one theme is split into equal slices, one per theme, and a work with no
+  theme is grey. Works are pulled together by their first theme, so the map groups
+  by subject. **Preprints are their
   own group** whatever their subject, and are drawn hollow. The
   button under the panel takes them out of the layout and puts them back; hidden
   nodes are skipped by the forces, the edges and the hit test alike, so the rest

@@ -1275,6 +1275,9 @@ function esc(s) {
      the record grows: refresh it from the live list now and then. Order is the
      live order, newest first, because the fallback is not re-sorted. */
   var FALLBACK = [
+    {y:2027,t:"Biases in common methods used to quantify ageing and selective disappearance: A guide",j:"Methods in Ecology and Evolution",d:"10.1111/2041-210x.70463",u:"https://doi.org/10.1111/2041-210x.70463"},
+    {y:2026,t:"Demonstrations of computational reproducibility enhance credibility and trust in research",j:"EcoEvoRxiv",s:"Preprint",d:"10.32942/x28h7x",u:"https://doi.org/10.32942/x28h7x"},
+    {y:2026,t:"Age-related shifts in dietary and oviposition preferences and steep costs of modest parental ageing in Drosophila melanogaster",j:"Proceedings of the Royal Society B: Biological Sciences",d:"10.1098/rspb.2026.1983",u:"https://doi.org/10.1098/rspb.2026.1983"},
     {y:2026,t:"SORTEE five years on: taking stock of the Society for Open, Reliable, and Transparent Ecology and Evolutionary biology",j:"EcoEvoRxiv",s:"Preprint",d:"10.32942/x20400",u:"https://doi.org/10.32942/x20400"},
     {y:2026,t:"Increased stress in early life epigenetically rewires pathways related to aging and longevity",j:"bioRxiv",s:"Preprint",d:"10.64898/2026.09.30.755600",u:"https://doi.org/10.64898/2026.09.30.755600"},
     {y:2026,t:"Meta-analysts must lead by example and embrace all FAIR principles",j:"EcoEvoRxiv",s:"Preprint",d:"10.32942/x2139c",u:"https://doi.org/10.32942/X2139C"},
@@ -1617,7 +1620,11 @@ function esc(s) {
      match before adding a pair there, since nothing else tests it. */
   var VERSIONS = {
     '10.32942/x2p919': '10.1002/ece3.73562',
-    '10.32942/x2d30c': '10.1002/jrsm.1663'
+    '10.32942/x2d30c': '10.1002/jrsm.1663',
+    // "A comparison of methods to assess selective disappearance and quantify
+    // ageing", published in MEE as "Biases in common methods ... : A guide";
+    // same five authors, in the same order
+    '10.32942/x2q07s': '10.1111/2041-210x.70463'
   };
   function linkVersions(extra) {
     var byDoi = {}, byTitle = {}, changed = false;

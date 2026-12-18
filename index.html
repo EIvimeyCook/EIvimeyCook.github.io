@@ -373,6 +373,11 @@ a.chip:hover b,a.chip:hover i{color:var(--signal)}
 .key b{width:9px;height:9px;display:block}
 .key .kp{background:var(--ink-3)}
 .key .kr{background:var(--signal-2)}
+/* totals above the year bars; the swatches match the bars and the key */
+.outstats{margin:.5rem 0 1rem;width:max-content;max-width:100%}
+.outstats i{display:inline-block;width:8px;height:8px;margin-right:.4rem}
+.outstats .kp{background:var(--ink-3)}
+.outstats .kr{background:var(--signal-2)}
 .pnote{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);margin-top:.7rem;
   display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:baseline}
 .pnote a,.pnote button{color:var(--signal);border:0;border-bottom:1px solid currentColor;
@@ -794,6 +799,11 @@ a.chip:hover b,a.chip:hover i{color:var(--signal)}
     <div class="sechead"><span class="sn">05</span><h2>Output</h2><i></i></div>
     <div class="cell">
       <p class="tag">Output by year</p>
+      <div class="ostats outstats" role="group" aria-label="Output totals" aria-live="polite">
+        <div><b id="outTotal">&#8211;</b><span id="outTotalLab">Total</span></div>
+        <div><b id="outPub">&#8211;</b><span><i class="kp"></i>Published</span></div>
+        <div><b id="outPre">&#8211;</b><span><i class="kr"></i>Preprints</span></div>
+      </div>
       <div class="plot" id="plot" role="group" aria-label="Filter by year"></div>
       <div class="key" id="plotKey" role="group" aria-label="Filter by status">
         <button data-status="pub" aria-pressed="false"><b class="kp"></b>Published</button>
@@ -1830,7 +1840,21 @@ function esc(s) {
     setTimeout(function () { plot.classList.add('settled'); }, 1300);
   }
 
+  /* Total, published and preprint counts above the bars. They follow the
+     theme, the search and a picked year; a picked status leaves them alone,
+     so the published/preprint split stays in view. With no year picked,
+     undated records count too. */
+  function syncTotals() {
+    var list = ALL.filter(function (p) { return passesTheme(p) && (!state.year || p.y === state.year); });
+    var pre = list.filter(isPre).length;
+    document.getElementById('outTotalLab').textContent = state.year ? 'Total in ' + state.year : 'Total';
+    document.getElementById('outTotal').textContent = list.length;
+    document.getElementById('outPub').textContent = list.length - pre;
+    document.getElementById('outPre').textContent = pre;
+  }
+
   function syncPlot() {
+    syncTotals();
     if (!peak) return;
     var c = tally(ALL.filter(passesTheme));
     plot.querySelectorAll('.pbar').forEach(function (b) {
@@ -1898,7 +1922,7 @@ function esc(s) {
 
   function boot() {
     linkVersions();
-    buildPlot(); buildBars(); buildOpen(); render();
+    buildPlot(); syncTotals(); buildBars(); buildOpen(); render();
     document.dispatchEvent(new CustomEvent('recordready', { detail: ALL }));
   }
 

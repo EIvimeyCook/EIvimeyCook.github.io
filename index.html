@@ -474,6 +474,15 @@ a.chip:hover b,a.chip:hover i{color:var(--signal)}
   color:var(--ink-2);font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer}
 .rec .ver:hover{color:var(--signal)}
 .rec .src{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);line-height:1.4}
+/* Altmetric score under the journal: raised above the row-wide title link so
+   it is a link of its own; empty (and so invisible) until a score arrives */
+.rec .am{position:relative;z-index:1;display:table;margin-top:.25rem;color:var(--ink-3);
+  font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid transparent;transition:.2s}
+.rec .am:empty{display:none}
+.rec .am b{font-weight:400;color:var(--signal)}
+.rec .am:hover{color:var(--signal);border-bottom-color:var(--signal)}
+/* where Altmetric's own badges are drawn, unseen, so their scores can be read */
+#amProbe{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
 .rec .cls{font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;
   color:var(--ink-3);line-height:1.6}
 .rec .cls b{color:var(--signal);font-weight:400;display:block}
@@ -639,6 +648,7 @@ a.chip:hover b,a.chip:hover i{color:var(--signal)}
     <a href="#output">Output</a>
     <a href="#record">Publications</a>
     <a href="#open">Open science</a>
+    <a href="#media">Media</a>
     <a href="#tools">Tools</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -872,8 +882,46 @@ a.chip:hover b,a.chip:hover i{color:var(--signal)}
     </div>
   </section>
 
+  <section class="grid rv" id="media">
+    <div class="sechead"><span class="sn">08</span><h2>Writing &amp; media</h2><i></i></div>
+    <div class="cell">
+      <p class="prose">Blogs I've written, interviews I've given, and places my tools and guidelines have been featured.</p>
+      <!-- To add an item: copy an <a class="osw"> block into the right year (or
+           copy a whole <div class="oy"> for a new year), then change the link,
+           title and the line underneath. The <b> is the role: Author,
+           Co-author, Interview or Featured. Newest first. -->
+      <div class="osyears">
+        <div class="oy"><h4>2026<span>7 items</span></h4>
+          <a class="osw" href="https://rdmweekly.substack.com/p/rdm-weekly-issue-069" target="_blank" rel="noopener"><span class="t">RDM Weekly, issue 69: READMEBuilder, now in your browser</span><span class="m"><span>RDM Weekly</span><b>Featured</b><span>10 Nov &#183; READMEBuilder web app</span></span></a>
+          <a class="osw" href="https://rdmweekly.substack.com/p/rdm-weekly-issue-068" target="_blank" rel="noopener"><span class="t">RDM Weekly, issue 68: The TADA-Wiki: best practice for sharing analytical code</span><span class="m"><span>RDM Weekly</span><b>Featured</b><span>27 Oct &#183; TADA-Wiki</span></span></a>
+          <a class="osw" href="https://rdmweekly.substack.com/p/rdm-weekly-issue-053" target="_blank" rel="noopener"><span class="t">RDM Weekly, issue 53: ECR Asks: Dr. Ed Ivimey-Cook</span><span class="m"><span>RDM Weekly</span><b>Featured</b><span>14 Jul &#183; my SORTEE interview</span></span></a>
+          <a class="osw" href="https://rdmweekly.substack.com/p/rdm-weekly-issue-050" target="_blank" rel="noopener"><span class="t">RDM Weekly, issue 50: READMEBuilder (from issue 44)</span><span class="m"><span>RDM Weekly</span><b>Featured</b><span>23 Jun &#183; READMEBuilder, featured again</span></span></a>
+          <a class="osw" href="https://blogs.lse.ac.uk/impactofsocialsciences/2026/06/17/rejection-in-academia-is-structural-not-personal/" target="_blank" rel="noopener"><span class="t">Rejection in academia is structural not personal</span><span class="m"><span>LSE Impact Blog</span><b>Co-author</b><span>17 Jun &#183; with Tara-Lyn Camilleri</span></span></a>
+          <a class="osw" href="https://rdmweekly.substack.com/p/rdm-weekly-issue-044" target="_blank" rel="noopener"><span class="t">RDM Weekly, issue 44: READMEBuilder</span><span class="m"><span>RDM Weekly</span><b>Featured</b><span>12 May &#183; READMEBuilder app</span></span></a>
+          <a class="osw" href="https://www.nature.com/articles/d41586-026-01261-w" target="_blank" rel="noopener"><span class="t">Got bugs? Here&#8217;s how to catch the errors in your scientific software</span><span class="m"><span>Nature</span><b>Interview</b><span>20 Apr &#183; on code review &#183; by Jeffrey M. Perkel</span></span></a>
+        </div>
+        <div class="oy"><h4>2025<span>7 items</span></h4>
+          <a class="osw" href="https://sortee.org/blog/2025/12/12/2025_retreat/" target="_blank" rel="noopener"><span class="t">Reflections from the SORTEE 2025 Leadership Retreat</span><span class="m"><span>SORTEE blog</span><b>Co-author</b><span>12 Dec &#183; with the retreat participants</span></span></a>
+          <a class="osw" href="https://www.nature.com/articles/d41586-025-03524-4" target="_blank" rel="noopener"><span class="t">Could humans live to 150? Why some researchers think we&#8217;re on the cusp of a major longevity breakthrough</span><span class="m"><span>Nature Index</span><b>Featured</b><span>12 Nov &#183; our rapamycin meta-analysis</span></span></a>
+          <a class="osw" href="https://sortee.org/blog/2025/09/26/2025_ecr_asks_ed_ivimey-cook/" target="_blank" rel="noopener"><span class="t">ECR Asks: Dr. Ed Ivimey-Cook</span><span class="m"><span>SORTEE blog</span><b>Interview</b><span>26 Sep &#183; with Oakleigh Wilson</span></span></a>
+          <a class="osw" href="https://royalsociety.org/blog/2025/09/from-policy-to-practice/" target="_blank" rel="noopener"><span class="t">From policy to practice: Progress towards data- and code-sharing in ecology and evolution</span><span class="m"><span>Royal Society blog</span><b>Author</b><span>17 Sep</span></span></a>
+          <a class="osw" href="https://rdmweekly.substack.com/p/rdm-weekly-issue-011" target="_blank" rel="noopener"><span class="t">RDM Weekly, issue 11: TADA! Simple guidelines to improve code sharing</span><span class="m"><span>RDM Weekly</span><b>Featured</b><span>2 Sep &#183; TADA! preprint</span></span></a>
+          <a class="osw" href="https://theconversation.com/anti-ageing-drug-rapamycin-may-extend-life-almost-as-effectively-as-restricting-calories-our-new-research-259169" target="_blank" rel="noopener"><span class="t">Anti-ageing drug rapamycin may extend life almost as effectively as restricting calories</span><span class="m"><span>The Conversation</span><b>Featured</b><span>19 Jun &#183; our rapamycin meta-analysis &#183; by Zahida Sultanova</span></span></a>
+          <a class="osw" href="https://sortee.org/blog/2025/06/15/2025_codeclub_06/" target="_blank" rel="noopener"><span class="t">SORTEE Code Club debrief: Getting started with Shiny</span><span class="m"><span>SORTEE blog</span><b>Co-author</b><span>15 Jun &#183; with Cecilia Baldoni &amp; Corn&#233; de Groot</span></span></a>
+        </div>
+        <div class="oy"><h4>2021<span>2 items</span></h4>
+          <a class="osw" href="https://sortee.org/blog/2021/09/08/2021_replication-crisis_is_not_a_crisis/" target="_blank" rel="noopener"><span class="t">The replication crisis is not a crisis for researchers &#8211; it is a crisis for society</span><span class="m"><span>SORTEE blog</span><b>Co-author</b><span>8 Sep &#183; with Matt Grainger</span></span></a>
+          <a class="osw" href="https://www.inverse.com/mind-body/intermittent-fasting-unintended-consequences" target="_blank" rel="noopener"><span class="t">Intermittent fasting could have unintended effects on future generations</span><span class="m"><span>Inverse</span><b>Interview</b><span>23 May &#183; on our worm fasting study &#183; by Sophie Putka</span></span></a>
+        </div>
+        <div class="oy"><h4>2020<span>1 item</span></h4>
+          <a class="osw" href="https://royalsociety.org/blog/2020/09/trust-in-peer-review-the-role-and-reputation-of-preprints/" target="_blank" rel="noopener"><span class="t">The role and reputation of preprints</span><span class="m"><span>Royal Society blog</span><b>Interview</b><span>Sep &#183; Proceedings B authors on preprinting</span></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="grid rv" id="tools">
-    <div class="sechead"><span class="sn">08</span><h2>Tools &amp; apps</h2><i></i></div>
+    <div class="sechead"><span class="sn">09</span><h2>Tools &amp; apps</h2><i></i></div>
     <div class="cell">
       <p class="prose">Open-source Shiny and web apps I've built to support reproducible research.</p>
       <div class="kit">
@@ -889,7 +937,7 @@ a.chip:hover b,a.chip:hover i{color:var(--signal)}
   </section>
 
   <section class="grid rv" id="contact" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
-    <div class="sechead"><span class="sn">09</span><h2>Contact</h2><i></i></div>
+    <div class="sechead"><span class="sn">10</span><h2>Contact</h2><i></i></div>
     <div class="cell">
       <p><a class="mail" href="mailto:e.ivimeycook@gmail.com">e.ivimeycook@gmail.com</a></p>
       <div class="out" style="margin-top:1.4rem">
@@ -1653,6 +1701,55 @@ function esc(s) {
     document.dispatchEvent(new CustomEvent('showpaper', { detail: b.dataset.to }));
   });
 
+  /* Altmetric scores. Their data API now needs a private key, which a public
+     page cannot keep, so the free embed script draws its badges off-screen
+     in #amProbe; each badge's alt text ("Altmetric 307: ...") and link are
+     read back and shown as a small label in the page's own type. Works with
+     no mentions get no badge and so no label. Scores are kept in AM, so
+     re-filtering the list asks for nothing twice. */
+  var AM = {}, amProbe = null;
+  function altmetrics() {
+    rows.querySelectorAll('.am[data-doi]').forEach(function (a) {
+      var hit = AM[a.dataset.doi];
+      if (hit && !a.textContent) {
+        a.href = hit.h;
+        a.innerHTML = 'Altmetric <b>' + hit.s + '</b> &#8599;';
+        a.setAttribute('aria-label', 'Altmetric attention score ' + hit.s + ' (opens Altmetric)');
+      }
+    });
+    if (amProbe) return;
+    amProbe = document.createElement('div');
+    amProbe.id = 'amProbe';
+    amProbe.setAttribute('aria-hidden', 'true');
+    var seen = {};
+    ALL.forEach(function (p) {
+      var d = (p.d || '').toLowerCase();
+      if (!d || seen[d]) return;
+      seen[d] = 1;
+      var b = document.createElement('div');
+      b.className = 'altmetric-embed';
+      b.dataset.badgeType = '1';
+      b.dataset.hideNoMentions = 'true';
+      b.dataset.doi = d;
+      amProbe.appendChild(b);
+    });
+    document.body.appendChild(amProbe);
+    new MutationObserver(function () {
+      var got = false;
+      amProbe.querySelectorAll('.altmetric-embed').forEach(function (b) {
+        var img = b.querySelector('img[alt^="Altmetric"]'), a = b.querySelector('a[href]');
+        var m = img && img.alt.match(/^Altmetric (\d+)/);
+        if (!m || AM[b.dataset.doi]) return;
+        if (+m[1] > 0) { AM[b.dataset.doi] = { s: m[1], h: a ? a.href : 'https://www.altmetric.com/' }; got = true; }
+      });
+      if (got) altmetrics();
+    }).observe(amProbe, { childList: true, subtree: true, attributes: true, attributeFilter: ['alt'] });
+    var s = document.createElement('script');
+    s.src = 'https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+
   function render() {
     var was = new Map();
     rows.querySelectorAll('.rec').forEach(function (el) { was.set(el.dataset.k, el.getBoundingClientRect()); });
@@ -1675,9 +1772,12 @@ function esc(s) {
              '<span class="yr">' + (p.y || '&#8212;&#8212;') + '</span>' +
              '<a class="ti" href="' + esc(p.u || 'https://orcid.org/' + ORCID) + '"' +
              ' target="_blank" rel="noopener">' + esc(p.t) + '</a>' +
-             '<span class="src">' + esc(p.j || '') + '</span>' +
+             '<span class="src">' + esc(p.j || '') +
+             (p.d ? '<a class="am" data-doi="' + esc(p.d.toLowerCase()) + '" target="_blank" rel="noopener"></a>' : '') +
+             '</span>' +
              '<span class="cls">' + st + th + ver + '</span>' + '</div>';
     }).join('');
+    altmetrics();
 
     if (CALM || !rows.querySelector('.rec').animate) return;
     rows.querySelectorAll('.rec').forEach(function (el, i) {

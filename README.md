@@ -30,11 +30,12 @@ EIvimeyCook.github.io/
 | 02 | Map of papers | `#papers` | Network of works, joined by shared authorship |
 | 03 | Map of co-authors | `#people` | Network of collaborators |
 | 04 | Research | `#research` | The three research strands |
-| 05 | Output | `#output` | Works per year, and the spread across themes |
-| 06 | Publications | `#record` | The full filterable record |
+| 05 | Output | `#output` | Totals, works per year, and the spread across themes |
+| 06 | Publications | `#record` | The full filterable record, with Altmetric scores |
 | 07 | Open science | `#open` | SORTEE roles, editing, and an auto-filled paper list |
-| 08 | Tools & apps | `#tools` | Shiny and web apps |
-| 09 | Contact | `#contact` | Email, profile links |
+| 08 | Writing & media | `#media` | Blogs, interviews and features, by year |
+| 09 | Tools & apps | `#tools` | Shiny and web apps |
+| 10 | Contact | `#contact` | Email, profile links |
 
 ## The record
 
@@ -46,6 +47,32 @@ saying so. That copy has to be refreshed by hand.
 
 Themes come from keywords in the title and journal (`RULES`). `OVERRIDES` sets them
 by hand for a work the keywords cannot reach.
+
+**Output totals.** Above the year bars, three counts give the total, published and
+preprint records. They follow the theme bars, the search box and a picked year
+(the label then reads "Total in 2025"); picking Published or Preprint in the key
+leaves them alone, so the split stays in view. They count records, so a paper with
+both a preprint and a published version counts once in each column.
+
+**Altmetric scores.** Each work with a DOI can show a small "Altmetric 42 ↗" label
+under its journal, linking to its Altmetric page. Altmetric's data API needs a
+private key (since November 2025), which a public page cannot keep, so the page
+loads Altmetric's free [badge script](https://docs.altmetric.com/badges/) instead:
+the badges are drawn off-screen in `#amProbe`, and each score and link is read back
+and shown in the page's own type. Scores are live on every visit, so nothing needs
+updating. A work with no attention shows no label. If Altmetric changes its badge
+script, the labels quietly disappear and the rest of the page is unaffected; the
+code is the `altmetrics()` function in `index.html`.
+
+## Writing & media
+
+Blogs I've written, interviews I've given, and places my work has been featured
+(newsletters, magazine pieces about my papers), grouped by year, newest first.
+Press releases are left out. Unlike Publications, this list is kept by hand in
+`index.html`: to add an item, copy an `<a class="osw">` block into the right year,
+or a whole `<div class="oy">` for a new year, change the link, title and the line
+underneath, and update the count in the year's heading. The bold word is the role:
+Author, Co-author, Interview or Featured.
 
 ## The two maps
 
